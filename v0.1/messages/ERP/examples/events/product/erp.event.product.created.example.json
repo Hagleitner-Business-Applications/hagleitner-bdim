@@ -50,6 +50,52 @@
     "materialSurchargeCode": "MA-ZU",
     "loanDispenser": false,
     "baseDispenser": false,
+    "dispenserType": 0,
+    "refillSalesYear": 2026,
+    "refillItemServiceArea": null,
+    "productTypeCode": null,
+    "productRangeCode": null,
+    "itemBudgetGroupCode": null,
+    "characterCode": null,
+    "followupItemId": "4e8665dd-b951-4806-a9e2-85dd5a0e6639",
+    "bomComponent": true,
+    "bomComponentList": [
+      {
+        "bomComponentLineNo": 10000,
+        "bomcomponentItemId": "3a1234dd-b951-4806-a9e2-85dd5a0e6879",
+        "bomComponentUnitOfMeasure": "STK",
+        "bomComponentUnitOfMeasureDescription": "Stück",
+        "bomcomponentItemQantity": 3
+      }
+    ],
+    "itemUnitOfMeasures": [
+      {
+        "unitOfMeasureCode": "STK",
+        "unitOfMeasureCodeDescription": "Stück",
+        "qtyPerUnit": 1
+      }
+    ],
+    "itemReplicationToTenants": [
+      {
+        "replicateToTenantId": "713465dd-b951-4806-a9e2-85dd5a0e9999",
+        "replicateToStartingDate": "2026-11-01",
+        "replNotValidInRespCenterIds": [
+          "333334dd-b951-4806-a9e2-85dd5a0e6879",
+          "881234dd-b951-4806-a9e2-85dd58888888"
+        ]
+      }
+    ],
+    "addOnItems": [
+      {
+        "addOnItemId": "3a1234dd-b951-4806-a9e2-85dd5a0e6879",
+        "addOnStatus": 0,
+        "addOnQuantityFactor": 1,
+        "addOnInsertAutomatic": false,
+        "addonCRMRelevant": true,
+        "addOnType": 1,
+        "addOnMaxQuantityPerConfigUnit": 5
+      }
+    ],
     "itemClassifications": [
       {
         "classificationCode": "ALLGEMEIN",
@@ -59,6 +105,11 @@
           "3a1234dd-b951-4806-a9e2-85dd5a0e6879",
           "881234dd-b951-4806-a9e2-85dd5a0e1234"
         ]
+      }
+    ],
+    "substituteAllocations": [
+      {
+        "substituteItemId": "3a1234dd-b951-4806-a9e2-85dd5a0e6879"
       }
     ]
   }

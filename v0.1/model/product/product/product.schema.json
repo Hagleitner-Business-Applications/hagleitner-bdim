@@ -1,7 +1,7 @@
 {
     "$id": "product.schema.json",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "x-revision": "2026-11-23",
+    "x-revision": "2026-12-03",
     "type": "object",
     "unevaluatedProperties": false,
     "required": [
@@ -300,6 +300,253 @@
             "description": "Indicates whether the product is a base dispenser.",
             "x-status": "approved"
         },
+        "dispenserType": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "enum": [
+                0,
+                1,
+                2,
+                null
+            ],
+            "description": "Dispenser type: 0 unspecified, 1 analog, 2 hybrid.",
+            "x-status": "approved"
+        },
+        "refillSalesYear": {
+            "type": [
+                "number",
+                "null"
+            ],
+            "description": "Sales year associated with the refill product.",
+            "x-status": "approved"
+        },
+        "refillItemServiceArea": {
+            "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+            "maxLength": 10,
+            "description": "Service area code for the refill item.",
+            "x-status": "approved"
+        },
+        "productTypeCode": {
+            "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+            "maxLength": 20,
+            "description": "Product type code.",
+            "x-status": "approved"
+        },
+        "productRangeCode": {
+            "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+            "maxLength": 10,
+            "description": "Product range code.",
+            "x-status": "approved"
+        },
+        "itemBudgetGroupCode": {
+            "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+            "maxLength": 10,
+            "description": "Item budget group code.",
+            "x-status": "approved"
+        },
+        "characterCode": {
+            "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+            "maxLength": 20,
+            "description": "Character code.",
+            "x-status": "approved"
+        },
+        "followupItemId": {
+            "$ref": "../../components/basetypes.schema.json#/$defs/uuidOrNull",
+            "description": "Identifier of the follow-up item.",
+            "x-status": "approved"
+        },
+        "bomComponent": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates whether the product has bill-of-material components.",
+            "x-status": "approved"
+        },
+        "bomComponentList": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "unevaluatedProperties": false,
+                "properties": {
+                    "bomComponentLineNo": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Bill-of-material component line number.",
+                        "x-status": "approved"
+                    },
+                    "bomcomponentItemId": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/uuidOrNull",
+                        "description": "Identifier of the component item.",
+                        "x-status": "approved"
+                    },
+                    "bomComponentUnitOfMeasure": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+                        "maxLength": 10,
+                        "description": "Unit of measure code for the component.",
+                        "x-status": "approved"
+                    },
+                    "bomComponentUnitOfMeasureDescription": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/singleLineTextOrNull",
+                        "maxLength": 50,
+                        "description": "Description of the component unit of measure.",
+                        "x-status": "approved"
+                    },
+                    "bomcomponentItemQantity": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "Component quantity.",
+                        "x-status": "approved"
+                    }
+                }
+            },
+            "description": "Bill-of-material components assigned to the product.",
+            "x-status": "approved"
+        },
+        "itemUnitOfMeasures": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "unevaluatedProperties": false,
+                "properties": {
+                    "unitOfMeasureCode": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/codeOrNull",
+                        "maxLength": 10,
+                        "description": "Unit of measure code.",
+                        "x-status": "approved"
+                    },
+                    "unitOfMeasureCodeDescription": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/singleLineTextOrNull",
+                        "maxLength": 50,
+                        "description": "Description of the unit of measure.",
+                        "x-status": "approved"
+                    },
+                    "qtyPerUnit": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "Quantity per unit of measure.",
+                        "x-status": "approved"
+                    }
+                }
+            },
+            "description": "Units of measure assigned to the product.",
+            "x-status": "approved"
+        },
+        "itemReplicationToTenants": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "unevaluatedProperties": false,
+                "properties": {
+                    "replicateToTenantId": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/uuidOrNull",
+                        "description": "Identifier of the tenant to which the product is replicated.",
+                        "x-status": "approved"
+                    },
+                    "replicateToStartingDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date",
+                        "description": "Start date of product replication to the tenant.",
+                        "x-status": "approved"
+                    },
+                    "replNotValidInRespCenterIds": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "../../components/basetypes.schema.json#/$defs/uuid"
+                        },
+                        "description": "Responsibility center identifiers in which the replicated product is not valid.",
+                        "x-status": "approved"
+                    }
+                }
+            },
+            "description": "Tenant replication assignments for the product.",
+            "x-status": "approved"
+        },
+        "addOnItems": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "unevaluatedProperties": false,
+                "properties": {
+                    "addOnItemId": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/uuidOrNull",
+                        "description": "Identifier of the add-on item.",
+                        "x-status": "approved"
+                    },
+                    "addOnStatus": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "enum": [
+                            0,
+                            1,
+                            null
+                        ],
+                        "description": "Add-on status: 0 active, 1 inactive.",
+                        "x-status": "approved"
+                    },
+                    "addOnQuantityFactor": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "Quantity factor for the add-on item.",
+                        "x-status": "approved"
+                    },
+                    "addOnInsertAutomatic": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Indicates whether the add-on item is inserted automatically.",
+                        "x-status": "approved"
+                    },
+                    "addonCRMRelevant": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Indicates whether the add-on item is relevant for CRM.",
+                        "x-status": "approved"
+                    },
+                    "addOnType": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            null
+                        ],
+                        "description": "Add-on type: 0 unspecified, 1 dispenser system, 2 dosing system, 3 equipment, 4 refill, 5 energy, 6 full service, 8 metal.",
+                        "x-status": "approved"
+                    },
+                    "addOnMaxQuantityPerConfigUnit": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "Maximum add-on quantity per configuration unit.",
+                        "x-status": "approved"
+                    }
+                }
+            },
+            "description": "Add-on items assigned to the product.",
+            "x-status": "approved"
+        },
         "itemClassifications": {
             "type": "array",
             "items": {
@@ -307,6 +554,22 @@
             },
             "description": "Classifications assigned to the product.",
             "x-status": "draft"
+        },
+        "substituteAllocations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "unevaluatedProperties": false,
+                "properties": {
+                    "substituteItemId": {
+                        "$ref": "../../components/basetypes.schema.json#/$defs/uuidOrNull",
+                        "description": "Identifier of the substitute item.",
+                        "x-status": "approved"
+                    }
+                }
+            },
+            "description": "Substitute item allocations for the product.",
+            "x-status": "approved"
         }
     }
 }
